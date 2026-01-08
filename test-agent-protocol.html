@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Protocol Content Tests</title>
+    <style>
+        /**
+         * Test page styles for Agent Protocol content validation
+         * Provides visual feedback for test results and maintains consistency
+         * with the main application's design principles
+         */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 20px;
+            background-color: #f8fafc;
+            line-height: 1.6;
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .test-header h1 {
+            color: #1e293b;
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .test-header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .test-section {
+            margin-bottom: 35px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+        .test-section h2 {
+            color: #334155;
+            margin: 0 0 20px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .test-result {
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pass {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .fail {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        .info {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #dbeafe;
+        }
+        .warning {
+            background-color: #fefce8;
+            color: #ca8a04;
+            border: 1px solid #fef08a;
+        }
+        .test-icon {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 8px 8px 0;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        iframe {
+            width: 100%;
+            height: 700px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+        }
+        .test-summary {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .summary-stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            min-width: 100px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .pass-stat { color: #059669; }
+        .fail-stat { color: #dc2626; }
+        .total-stat { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>Agent Protocol Content Tests</h1>
+            <p>Unit tests for Agent-to-Agent Protocol section content and architecture examples</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test Environment</h2>
+            <div class="test-result info">
+                <span class="test-icon">ℹ</span>
+                <strong>Testing URL:</strong> index.html (Agent-to-Agent Protocol Section)
+            </div>
+            <iframe id="testFrame" src="index.html#agent-to-agent-protocol"></iframe>
+        </div>
+
+        <div class="test-section">
+            <h2>Definition and Explanation Content Tests</h2>
+            <button onclick="testDefinitionContent()">Run Definition Tests</button>
+            <div id="definitionResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Architecture Example Rendering Tests</h2>
+            <button onclick="testArchitectureExamples()">Run Architecture Tests</button>
+            <div id="architectureResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Communication Mechanisms Tests</h2>
+            <button onclick="testCommunicationMechanisms()">Run Communication Tests</button>
+            <div id="communicationResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Protocol Standards Tests</h2>
+            <button onclick="testProtocolStandards()">Run Protocol Standards Tests</button>
+            <div id="protocolResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Collaboration Benefits Tests</h2>
+            <button onclick="testCollaborationBenefits()">Run Benefits Tests</button>
+            <div id="benefitsResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Run All Tests</h2>
+            <button onclick="runAllTests()">Run Complete Test Suite</button>
+            <button onclick="clearAllResults()">Clear All Results</button>
+        </div>
+
+        <div class="test-summary" id="testSummary" style="display: none;">
+            <h3 style="text-align: center; margin-bottom: 20px;">Test Summary</h3>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <div class="stat-number total-stat" id="totalTests">0</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number pass-stat" id="passedTests">0</div>
+                    <div class="stat-label">Passed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number fail-stat" id="failedTests">0</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Agent Protocol Content Testing Framework
+         * 
+         * This script provides comprehensive testing for the Agent-to-Agent Protocol section
+         * content, validating that all required elements are present and properly rendered.
+         * 
+         * Key functionality:
+         * - Tests definition and explanation content presence
+         * - Validates architecture example rendering
+         * - Checks communication mechanisms documentation
+         * - Verifies protocol standards and code examples
+         * - Validates collaboration benefits content
+         * 
+         * Dependencies: Requires the main index.html page to be loaded in iframe
+         * Usage: Run individual test suites or complete test suite via buttons
+         */
+
+        // Test results storage for tracking pass/fail statistics
+        const testResults = {
+            definition: [],
+            architecture: [],
+            communication: [],
+            protocol: [],
+            benefits: [],
+            total: 0,
+            passed: 0,
+            failed: 0
+        };
+
+        /**
+         * Add a test result to the specified container
+         * @param {string} containerId - ID of the container element
+         * @param {string} message - Test description message
+         * @param {boolean} isPass - Whether the test passed
+         * @param {string} details - Additional details about the test
+         */
+        function addResult(containerId, message, isPass, details = '') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${isPass ? 'pass' : 'fail'}`;
+            
+            const icon = isPass ? '✓' : '✗';
+            const detailsText = details ? ` (${details})` : '';
+            
+            result.innerHTML = `
+                <span class="test-icon">${icon}</span>
+                <span>${message}${detailsText}</span>
+            `;
+            
+            container.appendChild(result);
+            
+            // Update statistics
+            testResults.total++;
+            if (isPass) {
+                testResults.passed++;
+            } else {
+                testResults.failed++;
+            }
+            
+            updateTestSummary();
+        }
+
+        /**
+         * Add an informational message to the specified container
+         * @param {string} containerId - ID of the container element
+         * @param {string} message - Information message
+         */
+        function addInfo(containerId, message) {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = 'test-result info';
+            result.innerHTML = `
+                <span class="test-icon">ℹ</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(result);
+        }
+
+        /**
+         * Add a warning message to the specified container
+         * @param {string} containerId - ID of the container element
+         * @param {string} message - Warning message
+         */
+        function addWarning(containerId, message) {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = 'test-result warning';
+            result.innerHTML = `
+                <span class="test-icon">⚠</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(result);
+        }
+
+        /**
+         * Clear all results from the specified container
+         * @param {string} containerId - ID of the container element
+         */
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        /**
+         * Update the test summary statistics display
+         */
+        function updateTestSummary() {
+            document.getElementById('totalTests').textContent = testResults.total;
+            document.getElementById('passedTests').textContent = testResults.passed;
+            document.getElementById('failedTests').textContent = testResults.failed;
+            document.getElementById('testSummary').style.display = 'block';
+        }
+
+        /**
+         * Get the iframe document for testing
+         * @returns {Document|null} The iframe document or null if not accessible
+         */
+        function getFrameDocument() {
+            try {
+                const frame = document.getElementById('testFrame');
+                return frame.contentDocument || frame.contentWindow.document;
+            } catch (error) {
+                console.error('Error accessing iframe document:', error);
+                return null;
+            }
+        }
+
+        /**
+         * Test Agent Protocol definition and explanation content
+         * Validates: Requirements 4.1, 4.2
+         */
+        function testDefinitionContent() {
+            clearResults('definitionResults');
+            addInfo('definitionResults', 'Testing Agent Protocol definition and explanation content...');
+            
+            try {
+                const frameDoc = getFrameDocument();
+                if (!frameDoc) {
+                    addResult('definitionResults', 'Cannot access iframe document', false);
+                    return;
+                }
+
+                // Test 1: Check if Agent Protocol section exists
+                const agentProtocolSection = frameDoc.getElementById('agent-to-agent-protocol');
+                addResult('definitionResults', 'Agent-to-Agent Protocol section exists', !!agentProtocolSection);
+
+                // Test 2: Check section header and title
+                const sectionTitle = frameDoc.querySelector('#agent-to-agent-protocol .section-title');
+                addResult('definitionResults', 'Section title exists', !!sectionTitle);
+                
+                if (sectionTitle) {
+                    const titleText = sectionTitle.textContent.trim();
+                    addResult('definitionResults', 'Section title contains "Agent-to-Agent Protocol"', 
+                        titleText.includes('Agent-to-Agent Protocol'), `Title: "${titleText}"`);
+                }
+
+                // Test 3: Check section subtitle/description
+                const sectionSubtitle = frameDoc.querySelector('#agent-to-agent-protocol .section-subtitle');
+                addResult('definitionResults', 'Section subtitle exists', !!sectionSubtitle);
+                
+                if (sectionSubtitle) {
+                    const subtitleText = sectionSubtitle.textContent.trim();
+                    addResult('definitionResults', 'Subtitle mentions communication protocols', 
+                        subtitleText.toLowerCase().includes('communication') && subtitleText.toLowerCase().includes('protocol'),
+                        `Subtitle length: ${subtitleText.length} chars`);
+                }
+
+                // Test 4: Check definition card
+                const definitionCard = frameDoc.querySelector('#agent-to-agent-protocol .definition-card');
+                addResult('definitionResults', 'Definition card exists', !!definitionCard);
+
+                // Test 5: Check definition card title
+                const definitionTitle = frameDoc.querySelector('#agent-to-agent-protocol .definition-card .card-title');
+                addResult('definitionResults', 'Definition card title exists', !!definitionTitle);
+                
+                if (definitionTitle) {
+                    const titleText = definitionTitle.textContent.trim();
+                    addResult('definitionResults', 'Definition title asks "What is Agent-to-Agent Protocol?"', 
+                        titleText.includes('Agent-to-Agent Protocol'), `Title: "${titleText}"`);
+                }
+
+                // Test 6: Check definition description
+                const definitionDescription = frameDoc.querySelector('#agent-to-agent-protocol .definition-card .card-description');
+                addResult('definitionResults', 'Definition description exists', !!definitionDescription);
+                
+                if (definitionDescription) {
+                    const descText = definitionDescription.textContent.trim();
+                    const hasKeyTerms = descText.toLowerCase().includes('communication') && 
+                                      descText.toLowerCase().includes('agents') &&
+                                      descText.toLowerCase().includes('collaborate');
+                    addResult('definitionResults', 'Definition contains key terms (communication, agents, collaborate)', 
+                        hasKeyTerms, `Description length: ${descText.length} chars`);
+                }
+
+                // Test 7: Check communication mechanisms list
+                const characteristicsList = frameDoc.querySelector('#agent-to-agent-protocol .characteristics-list');
+                addResult('definitionResults', 'Communication mechanisms list exists', !!characteristicsList);
+                
+                if (characteristicsList) {
+                    const listItems = characteristicsList.querySelectorAll('.characteristic-item');
+                    addResult('definitionResults', 'Communication mechanisms have multiple items', 
+                        listItems.length >= 4, `Found ${listItems.length} items`);
+                    
+                    // Check for specific communication mechanisms
+                    const listText = characteristicsList.textContent.toLowerCase();
+                    addResult('definitionResults', 'Mentions message passing', listText.includes('message'));
+                    addResult('definitionResults', 'Mentions event broadcasting', listText.includes('event'));
+                    addResult('definitionResults', 'Mentions task delegation', listText.includes('task'));
+                    addResult('definitionResults', 'Mentions resource sharing', listText.includes('resource'));
+                }
+
+                addInfo('definitionResults', 'Definition and explanation content tests completed');
+                
+            } catch (error) {
+                addResult('definitionResults', `Error testing definition content: ${error.message}`, false);
+            }
+        }
+
+        /**
+         * Test architecture example rendering
+         * Validates: Requirements 4.3, 4.4
+         */
+        function testArchitectureExamples() {
+            clearResults('architectureResults');
+            addInfo('architectureResults', 'Testing architecture example rendering...');
+            
+            try {
+                const frameDoc = getFrameDocument();
+                if (!frameDoc) {
+                    addResult('architectureResults', 'Cannot access iframe document', false);
+                    return;
+                }
+
+                // Test 1: Check protocol architecture diagram
+                const architectureCard = frameDoc.querySelector('#agent-to-agent-protocol .architecture-card');
+                addResult('architectureResults', 'Protocol architecture card exists', !!architectureCard);
+
+                // Test 2: Check architecture diagram
+                const architectureDiagram = frameDoc.querySelector('#agent-to-agent-protocol .protocol-architecture-diagram');
+                addResult('architectureResults', 'Protocol architecture diagram exists', !!architectureDiagram);
+
+                if (architectureDiagram) {
+                    const protocolLayers = architectureDiagram.querySelectorAll('.protocol-layer');
+                    addResult('architectureResults', 'Protocol layers exist', 
+                        protocolLayers.length >= 4, `Found ${protocolLayers.length} layers`);
+                    
+                    // Check for specific layers
+                    const layerText = architectureDiagram.textContent.toLowerCase();
+                    addResult('architectureResults', 'Contains Transport Layer', layerText.includes('transport'));
+                    addResult('architectureResults', 'Contains Message Layer', layerText.includes('message'));
+                    addResult('architectureResults', 'Contains Coordination Layer', layerText.includes('coordination'));
+                    addResult('architectureResults', 'Contains Application Layer', layerText.includes('application'));
+                }
+
+                // Test 3: Check collaboration patterns section
+                const collaborationSection = frameDoc.querySelector('#agent-to-agent-protocol .collaboration-section');
+                addResult('architectureResults', 'Collaboration patterns section exists', !!collaborationSection);
+
+                // Test 4: Check collaboration pattern cards
+                const patternCards = frameDoc.querySelectorAll('#agent-to-agent-protocol .pattern-card');
+                addResult('architectureResults', 'Collaboration pattern cards exist', 
+                    patternCards.length >= 3, `Found ${patternCards.length} pattern cards`);
+
+                // Test 5: Check specific collaboration patterns
+                if (patternCards.length > 0) {
+                    const patternsText = Array.from(patternCards).map(card => card.textContent.toLowerCase()).join(' ');
+                    addResult('architectureResults', 'Contains Hierarchical Coordination pattern', 
+                        patternsText.includes('hierarchical'));
+                    addResult('architectureResults', 'Contains Peer-to-Peer Collaboration pattern', 
+                        patternsText.includes('peer-to-peer'));
+                    addResult('architectureResults', 'Contains Pipeline Coordination pattern', 
+                        patternsText.includes('pipeline'));
+                }
+
+                // Test 6: Check pattern diagrams
+                const patternDiagrams = frameDoc.querySelectorAll('#agent-to-agent-protocol .pattern-diagram');
+                addResult('architectureResults', 'Pattern diagrams exist', 
+                    patternDiagrams.length >= 3, `Found ${patternDiagrams.length} diagrams`);
+
+                // Test 7: Check architecture examples section
+                const examplesSection = frameDoc.querySelector('#agent-to-agent-protocol .architecture-examples-section');
+                addResult('architectureResults', 'Architecture examples section exists', !!examplesSection);
+
+                // Test 8: Check example cards
+                const exampleCards = frameDoc.querySelectorAll('#agent-to-agent-protocol .example-card');
+                addResult('architectureResults', 'Architecture example cards exist', 
+                    exampleCards.length >= 3, `Found ${exampleCards.length} example cards`);
+
+                if (exampleCards.length > 0) {
+                    const examplesText = Array.from(exampleCards).map(card => card.textContent.toLowerCase()).join(' ');
+                    addResult('architectureResults', 'Contains manufacturing system example', 
+                        examplesText.includes('manufacturing'));
+                    addResult('architectureResults', 'Contains content delivery example', 
+                        examplesText.includes('content delivery'));
+                    addResult('architectureResults', 'Contains research collaboration example', 
+                        examplesText.includes('research'));
+                }
+
+                addInfo('architectureResults', 'Architecture example rendering tests completed');
+                
+            } catch (error) {
+                addResult('architectureResults', `Error testing architecture examples: ${error.message}`, false);
+            }
+        }
+
+        /**
+         * Test communication mechanisms content
+         * Validates: Requirements 4.1, 4.2
+         */
+        function testCommunicationMechanisms() {
+            clearResults('communicationResults');
+            addInfo('communicationResults', 'Testing communication mechanisms content...');
+            
+            try {
+                const frameDoc = getFrameDocument();
+                if (!frameDoc) {
+                    addResult('communicationResults', 'Cannot access iframe document', false);
+                    return;
+                }
+
+                // Test 1: Check section badge
+                const sectionBadge = frameDoc.querySelector('#agent-to-agent-protocol .section-badge');
+                addResult('communicationResults', 'Section badge exists', !!sectionBadge);
+                
+                if (sectionBadge) {
+                    const badgeText = sectionBadge.textContent.toLowerCase();
+                    addResult('communicationResults', 'Badge mentions multi-agent communication', 
+                        badgeText.includes('multi-agent') || badgeText.includes('communication'));
+                }
+
+                // Test 2: Check communication mechanisms in characteristics
+                const characteristicItems = frameDoc.querySelectorAll('#agent-to-agent-protocol .characteristic-item');
+                addResult('communicationResults', 'Communication mechanism items exist', 
+                    characteristicItems.length >= 4, `Found ${characteristicItems.length} items`);
+
+                // Test 3: Check for specific communication mechanisms
+                if (characteristicItems.length > 0) {
+                    const mechanismsText = Array.from(characteristicItems).map(item => item.textContent.toLowerCase()).join(' ');
+                    
+                    addResult('communicationResults', 'Message Passing mechanism described', 
+                        mechanismsText.includes('message passing') || mechanismsText.includes('message'));
+                    addResult('communicationResults', 'Event Broadcasting mechanism described', 
+                        mechanismsText.includes('event broadcasting') || mechanismsText.includes('event'));
+                    addResult('communicationResults', 'Task Delegation mechanism described', 
+                        mechanismsText.includes('task delegation') || mechanismsText.includes('delegation'));
+                    addResult('communicationResults', 'Resource Sharing mechanism described', 
+                        mechanismsText.includes('resource sharing') || mechanismsText.includes('resource'));
+                }
+
+                // Test 4: Check mechanism icons
+                const characteristicIcons = frameDoc.querySelectorAll('#agent-to-agent-protocol .characteristic-icon');
+                addResult('communicationResults', 'Communication mechanism icons exist', 
+                    characteristicIcons.length >= 4, `Found ${characteristicIcons.length} icons`);
+
+                addInfo('communicationResults', 'Communication mechanisms content tests completed');
+                
+            } catch (error) {
+                addResult('communicationResults', `Error testing communication mechanisms: ${error.message}`, false);
+            }
+        }
+
+        /**
+         * Test protocol standards and implementation examples
+         * Validates: Requirements 4.4, 4.5
+         */
+        function testProtocolStandards() {
+            clearResults('protocolResults');
+            addInfo('protocolResults', 'Testing protocol standards and implementation...');
+            
+            try {
+                const frameDoc = getFrameDocument();
+                if (!frameDoc) {
+                    addResult('protocolResults', 'Cannot access iframe document', false);
+                    return;
+                }
+
+                // Test 1: Check protocol standards section
+                const standardsSection = frameDoc.querySelector('#agent-to-agent-protocol .protocol-standards-section');
+                addResult('protocolResults', 'Protocol standards section exists', !!standardsSection);
+
+                // Test 2: Check standard cards
+                const standardCards = frameDoc.querySelectorAll('#agent-to-agent-protocol .standard-card');
+                addResult('protocolResults', 'Protocol standard cards exist', 
+                    standardCards.length >= 4, `Found ${standardCards.length} standard cards`);
+
+                // Test 3: Check for specific protocol standards
+                if (standardCards.length > 0) {
+                    const standardsText = Array.from(standardCards).map(card => card.textContent.toLowerCase()).join(' ');
+                    
+                    addResult('protocolResults', 'FIPA-ACL Protocol described', 
+                        standardsText.includes('fipa-acl') || standardsText.includes('fipa'));
+                    addResult('protocolResults', 'Event-Driven Messaging described', 
+                        standardsText.includes('event-driven') || standardsText.includes('event'));
+                    addResult('protocolResults', 'Contract Net Protocol described', 
+                        standardsText.includes('contract net') || standardsText.includes('contract'));
+                    addResult('protocolResults', 'Secure Agent Protocol described', 
+                        standardsText.includes('secure') && standardsText.includes('protocol'));
+                }
+
+                // Test 4: Check code examples
+                const codeExamples = frameDoc.querySelectorAll('#agent-to-agent-protocol .code-example');
+                addResult('protocolResults', 'Code examples exist', 
+                    codeExamples.length >= 4, `Found ${codeExamples.length} code examples`);
+
+                // Test 5: Check code blocks
+                const codeBlocks = frameDoc.querySelectorAll('#agent-to-agent-protocol .code-block');
+                addResult('protocolResults', 'Code blocks exist', 
+                    codeBlocks.length >= 4, `Found ${codeBlocks.length} code blocks`);
+
+                // Test 6: Check feature tags
+                const featureTags = frameDoc.querySelectorAll('#agent-to-agent-protocol .feature-tag, #agent-to-agent-protocol .standard-features .feature-tag');
+                addResult('protocolResults', 'Protocol feature tags exist', 
+                    featureTags.length >= 8, `Found ${featureTags.length} feature tags`);
+
+                addInfo('protocolResults', 'Protocol standards and implementation tests completed');
+                
+            } catch (error) {
+                addResult('protocolResults', `Error testing protocol standards: ${error.message}`, false);
+            }
+        }
+
+        /**
+         * Test collaboration benefits content
+         * Validates: Requirements 4.5
+         */
+        function testCollaborationBenefits() {
+            clearResults('benefitsResults');
+            addInfo('benefitsResults', 'Testing collaboration benefits content...');
+            
+            try {
+                const frameDoc = getFrameDocument();
+                if (!frameDoc) {
+                    addResult('benefitsResults', 'Cannot access iframe document', false);
+                    return;
+                }
+
+                // Test 1: Check collaboration benefits section
+                const benefitsSection = frameDoc.querySelector('#agent-to-agent-protocol .collaboration-benefits-section');
+                addResult('benefitsResults', 'Collaboration benefits section exists', !!benefitsSection);
+
+                // Test 2: Check benefit categories
+                const benefitCategories = frameDoc.querySelectorAll('#agent-to-agent-protocol .benefit-category');
+                addResult('benefitsResults', 'Benefit categories exist', 
+                    benefitCategories.length >= 3, `Found ${benefitCategories.length} categories`);
+
+                // Test 3: Check specific benefit categories
+                if (benefitCategories.length > 0) {
+                    const categoriesText = Array.from(benefitCategories).map(cat => cat.textContent.toLowerCase()).join(' ');
+                    
+                    addResult('benefitsResults', 'Performance & Efficiency category exists', 
+                        categoriesText.includes('performance') && categoriesText.includes('efficiency'));
+                    addResult('benefitsResults', 'Reliability & Resilience category exists', 
+                        categoriesText.includes('reliability') && categoriesText.includes('resilience'));
+                    addResult('benefitsResults', 'Flexibility & Adaptability category exists', 
+                        categoriesText.includes('flexibility') && categoriesText.includes('adaptability'));
+                }
+
+                // Test 4: Check benefit items
+                const benefitItems = frameDoc.querySelectorAll('#agent-to-agent-protocol .benefit-item');
+                addResult('benefitsResults', 'Individual benefit items exist', 
+                    benefitItems.length >= 9, `Found ${benefitItems.length} benefit items`);
+
+                // Test 5: Check for specific benefits
+                if (benefitItems.length > 0) {
+                    const benefitsText = Array.from(benefitItems).map(item => item.textContent.toLowerCase()).join(' ');
+                    
+                    addResult('benefitsResults', 'Parallel Processing benefit described', 
+                        benefitsText.includes('parallel processing') || benefitsText.includes('parallel'));
+                    addResult('benefitsResults', 'Specialized Expertise benefit described', 
+                        benefitsText.includes('specialized') || benefitsText.includes('expertise'));
+                    addResult('benefitsResults', 'Fault Tolerance benefit described', 
+                        benefitsText.includes('fault tolerance') || benefitsText.includes('fault'));
+                    addResult('benefitsResults', 'Modular Architecture benefit described', 
+                        benefitsText.includes('modular') || benefitsText.includes('architecture'));
+                }
+
+                // Test 6: Check call-to-action section
+                const ctaSection = frameDoc.querySelector('#agent-to-agent-protocol .section-cta');
+                addResult('benefitsResults', 'Call-to-action section exists', !!ctaSection);
+
+                if (ctaSection) {
+                    const ctaButtons = ctaSection.querySelectorAll('.btn');
+                    addResult('benefitsResults', 'CTA buttons exist', 
+                        ctaButtons.length >= 2, `Found ${ctaButtons.length} CTA buttons`);
+                }
+
+                addInfo('benefitsResults', 'Collaboration benefits content tests completed');
+                
+            } catch (error) {
+                addResult('benefitsResults', `Error testing collaboration benefits: ${error.message}`, false);
+            }
+        }
+
+        /**
+         * Run all test suites sequentially
+         */
+        function runAllTests() {
+            // Reset statistics
+            testResults.total = 0;
+            testResults.passed = 0;
+            testResults.failed = 0;
+            
+            addInfo('definitionResults', 'Starting comprehensive Agent Protocol content test suite...');
+            
+            // Run all test suites
+            testDefinitionContent();
+            testArchitectureExamples();
+            testCommunicationMechanisms();
+            testProtocolStandards();
+            testCollaborationBenefits();
+            
+            // Show final summary
+            setTimeout(() => {
+                const passRate = testResults.total > 0 ? ((testResults.passed / testResults.total) * 100).toFixed(1) : 0;
+                addInfo('benefitsResults', `Test suite completed. Pass rate: ${passRate}% (${testResults.passed}/${testResults.total})`);
+            }, 100);
+        }
+
+        /**
+         * Clear all test results
+         */
+        function clearAllResults() {
+            clearResults('definitionResults');
+            clearResults('architectureResults');
+            clearResults('communicationResults');
+            clearResults('protocolResults');
+            clearResults('benefitsResults');
+            
+            // Reset statistics
+            testResults.total = 0;
+            testResults.passed = 0;
+            testResults.failed = 0;
+            
+            document.getElementById('testSummary').style.display = 'none';
+            
+            addInfo('definitionResults', 'All test results cleared. Ready to run tests.');
+        }
+
+        // Auto-initialize when iframe loads
+        document.getElementById('testFrame').onload = function() {
+            setTimeout(() => {
+                addInfo('definitionResults', 'Agent Protocol section loaded. Ready to test content and architecture examples.');
+                addInfo('architectureResults', 'Ready to test architecture diagrams and collaboration patterns.');
+                addInfo('communicationResults', 'Ready to test communication mechanisms documentation.');
+                addInfo('protocolResults', 'Ready to test protocol standards and code examples.');
+                addInfo('benefitsResults', 'Ready to test collaboration benefits and advantages.');
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

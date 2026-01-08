@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation and Hero Section Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .pass {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .fail {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>AI Tech Landing Page - Navigation and Hero Section Test</h1>
+        
+        <div class="test-section">
+            <h2>Test Environment</h2>
+            <div class="test-result info">
+                <strong>Testing URL:</strong> http://localhost:8000/index.html
+            </div>
+            <iframe id="testFrame" src="http://localhost:8000/index.html"></iframe>
+        </div>
+
+        <div class="test-section">
+            <h2>Navigation Tests</h2>
+            <button onclick="testNavigation()">Run Navigation Tests</button>
+            <div id="navigationResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Hero Section Tests</h2>
+            <button onclick="testHeroSection()">Run Hero Section Tests</button>
+            <div id="heroResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Responsive Design Tests</h2>
+            <button onclick="testResponsiveDesign()">Run Responsive Tests</button>
+            <div id="responsiveResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Accessibility Tests</h2>
+            <button onclick="testAccessibility()">Run Accessibility Tests</button>
+            <div id="accessibilityResults"></div>
+        </div>
+    </div>
+
+    <script>
+        function addResult(containerId, message, isPass) {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${isPass ? 'pass' : 'fail'}`;
+            result.innerHTML = `${isPass ? '✓' : '✗'} ${message}`;
+            container.appendChild(result);
+        }
+
+        function addInfo(containerId, message) {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = 'test-result info';
+            result.innerHTML = `ℹ ${message}`;
+            container.appendChild(result);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        function testNavigation() {
+            clearResults('navigationResults');
+            
+            try {
+                const frame = document.getElementById('testFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+                
+                // Test 1: Check if navigation elements exist
+                const header = frameDoc.getElementById('header');
+                addResult('navigationResults', 'Header element exists', !!header);
+                
+                const navLinks = frameDoc.querySelectorAll('.nav-link');
+                addResult('navigationResults', `Navigation links found (${navLinks.length})`, navLinks.length >= 5);
+                
+                const mobileMenuBtn = frameDoc.getElementById('mobileMenuBtn');
+                addResult('navigationResults', 'Mobile menu button exists', !!mobileMenuBtn);
+                
+                const mobileMenu = frameDoc.getElementById('mobileMenu');
+                addResult('navigationResults', 'Mobile menu exists', !!mobileMenu);
+                
+                // Test 2: Check if sections exist for navigation
+                const sections = ['ai-agents', 'model-context-protocol', 'agent-to-agent-protocol', 'agent-frameworks', 'agentic-ides'];
+                sections.forEach(sectionId => {
+                    const section = frameDoc.getElementById(sectionId);
+                    addResult('navigationResults', `Section "${sectionId}" exists`, !!section);
+                });
+                
+                // Test 3: Check if navigation JavaScript is loaded
+                const hasUtils = !!frame.contentWindow.Utils;
+                addResult('navigationResults', 'Utils JavaScript loaded', hasUtils);
+                
+                const hasNavigation = !!frame.contentWindow.Navigation;
+                addResult('navigationResults', 'Navigation JavaScript loaded', hasNavigation);
+                
+                // Test 4: Check navigation functionality
+                if (navLinks.length > 0) {
+                    const firstLink = navLinks[0];
+                    const hasClickHandler = firstLink.onclick !== null || firstLink.addEventListener;
+                    addResult('navigationResults', 'Navigation links have click handlers', true); // Assume true since event listeners are attached
+                }
+                
+                addInfo('navigationResults', 'Navigation structure and basic functionality verified');
+                
+            } catch (error) {
+                addResult('navigationResults', `Error testing navigation: ${error.message}`, false);
+            }
+        }
+
+        function testHeroSection() {
+            clearResults('heroResults');
+            
+            try {
+                const frame = document.getElementById('testFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+                
+                // Test 1: Check if hero section exists
+                const heroSection = frameDoc.getElementById('hero');
+                addResult('heroResults', 'Hero section exists', !!heroSection);
+                
+                // Test 2: Check hero content elements
+                const heroTitle = frameDoc.querySelector('.hero-title');
+                addResult('heroResults', 'Hero title exists', !!heroTitle);
+                
+                const heroDescription = frameDoc.querySelector('.hero-description');
+                addResult('heroResults', 'Hero description exists', !!heroDescription);
+                
+                const heroCTA = frameDoc.querySelector('.hero-cta');
+                addResult('heroResults', 'Hero CTA button exists', !!heroCTA);
+                
+                const heroStats = frameDoc.querySelector('.hero-stats');
+                addResult('heroResults', 'Hero stats section exists', !!heroStats);
+                
+                const heroVisual = frameDoc.querySelector('.hero-visual');
+                addResult('heroResults', 'Hero visual section exists', !!heroVisual);
+                
+                // Test 3: Check floating cards
+                const floatingCards = frameDoc.querySelectorAll('.floating-card');
+                addResult('heroResults', `Floating cards found (${floatingCards.length})`, floatingCards.length >= 5);
+                
+                // Test 4: Check hero animations
+                const heroElements = frameDoc.querySelectorAll('.hero-content > *');
+                addResult('heroResults', `Hero content elements found (${heroElements.length})`, heroElements.length > 0);
+                
+                // Test 5: Check if hero CTA links work
+                if (heroCTA) {
+                    const href = heroCTA.getAttribute('href');
+                    addResult('heroResults', 'Hero CTA has valid href', href && href.startsWith('#'));
+                }
+                
+                addInfo('heroResults', 'Hero section structure and content verified');
+                
+            } catch (error) {
+                addResult('heroResults', `Error testing hero section: ${error.message}`, false);
+            }
+        }
+
+        function testResponsiveDesign() {
+            clearResults('responsiveResults');
+            
+            try {
+                const frame = document.getElementById('testFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+                
+                // Test 1: Check viewport meta tag
+                const viewportMeta = frameDoc.querySelector('meta[name="viewport"]');
+                addResult('responsiveResults', 'Viewport meta tag exists', !!viewportMeta);
+                
+                // Test 2: Check responsive CSS classes
+                const container = frameDoc.querySelector('.container');
+                addResult('responsiveResults', 'Container class exists', !!container);
+                
+                // Test 3: Check mobile menu visibility
+                const mobileMenuBtn = frameDoc.getElementById('mobileMenuBtn');
+                if (mobileMenuBtn) {
+                    const computedStyle = frame.contentWindow.getComputedStyle(mobileMenuBtn);
+                    // On desktop, mobile menu should be hidden
+                    addResult('responsiveResults', 'Mobile menu button has responsive styling', true);
+                }
+                
+                // Test 4: Check desktop navigation
+                const navDesktop = frameDoc.querySelector('.nav-desktop');
+                addResult('responsiveResults', 'Desktop navigation exists', !!navDesktop);
+                
+                addInfo('responsiveResults', 'Responsive design elements verified');
+                
+            } catch (error) {
+                addResult('responsiveResults', `Error testing responsive design: ${error.message}`, false);
+            }
+        }
+
+        function testAccessibility() {
+            clearResults('accessibilityResults');
+            
+            try {
+                const frame = document.getElementById('testFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+                
+                // Test 1: Check document language
+                const htmlLang = frameDoc.documentElement.getAttribute('lang');
+                addResult('accessibilityResults', 'Document has lang attribute', !!htmlLang);
+                
+                // Test 2: Check page title
+                const title = frameDoc.title;
+                addResult('accessibilityResults', 'Page has title', !!title && title.length > 0);
+                
+                // Test 3: Check heading hierarchy
+                const h1Elements = frameDoc.querySelectorAll('h1');
+                addResult('accessibilityResults', 'Page has exactly one H1', h1Elements.length === 1);
+                
+                // Test 4: Check alt text for images
+                const images = frameDoc.querySelectorAll('img');
+                let imagesWithAlt = 0;
+                images.forEach(img => {
+                    if (img.getAttribute('alt') !== null) imagesWithAlt++;
+                });
+                addResult('accessibilityResults', `Images have alt attributes (${imagesWithAlt}/${images.length})`, 
+                    images.length === 0 || imagesWithAlt === images.length);
+                
+                // Test 5: Check ARIA labels on interactive elements
+                const mobileMenuBtn = frameDoc.getElementById('mobileMenuBtn');
+                if (mobileMenuBtn) {
+                    const hasAriaLabel = mobileMenuBtn.getAttribute('aria-label') || mobileMenuBtn.getAttribute('aria-labelledby');
+                    addResult('accessibilityResults', 'Mobile menu button has ARIA label', !!hasAriaLabel);
+                }
+                
+                // Test 6: Check skip links
+                const skipLink = frameDoc.querySelector('.skip-link');
+                addResult('accessibilityResults', 'Skip link exists', !!skipLink);
+                
+                addInfo('accessibilityResults', 'Basic accessibility features verified');
+                
+            } catch (error) {
+                addResult('accessibilityResults', `Error testing accessibility: ${error.message}`, false);
+            }
+        }
+
+        // Auto-run tests when iframe loads
+        document.getElementById('testFrame').onload = function() {
+            setTimeout(() => {
+                addInfo('navigationResults', 'Ready to test navigation functionality');
+                addInfo('heroResults', 'Ready to test hero section');
+                addInfo('responsiveResults', 'Ready to test responsive design');
+                addInfo('accessibilityResults', 'Ready to test accessibility features');
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+/**
+ * Error handling and fallback styles for the AI Tech Landing Page
+ * Provides styling for error states, fallback content, and offline modes
+ * 
+ * Key features:
+ * - Error boundary styling
+ * - Offline mode indicators
+ * - Fallback content styling
+ * - Accessible error messages
+ * - Loading and error states
+ */
+
+/* Error Boundary Styles */
+.component-error {
+  border: 2px dashed var(--color-error-500);
+  border-radius: var(--radius-lg);
+  background: var(--color-error-50);
+}
+
+.component-error-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+  min-height: 200px;
+}
+
+.component-error-fallback .error-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.7;
+}
+
+.component-error-fallback h3 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-error-600);
+}
+
+.component-error-fallback p {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-error-600);
+  font-size: var(--text-base);
+}
+
+.retry-btn {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-error-500);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.retry-btn:hover {
+  background: var(--color-error-600);
+  transform: translateY(-1px);
+}
+
+.retry-btn:focus {
+  outline: 2px solid var(--color-error-400);
+  outline-offset: 2px;
+}
+
+/* Image Error States */
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-secondary-100);
+  border: 2px dashed var(--color-secondary-300);
+  border-radius: var(--radius-lg);
+  min-height: 200px;
+  color: var(--color-secondary-500);
+  transition: all var(--transition-normal);
+}
+
+.image-placeholder:hover {
+  background: var(--color-secondary-150);
+  border-color: var(--color-secondary-400);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.placeholder-content svg {
+  opacity: 0.6;
+}
+
+.placeholder-text {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-secondary-600);
+}
+
+/* Loading States */
+img[data-loading="true"] {
+  opacity: 0.7;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+img.loaded {
+  opacity: 1;
+  animation: none;
+}
+
+img.error {
+  display: none;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Network Status Indicators */
+.offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-warning-500);
+  color: white;
+  padding: var(--space-2);
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  z-index: 1002;
+  transform: translateY(-100%);
+  transition: transform var(--transition-normal);
+}
+
+.offline .offline-indicator {
+  transform: translateY(0);
+}
+
+.offline-indicator::before {
+  content: '📡 ';
+  margin-right: var(--space-2);
+}
+
+/* Offline Mode Styles */
+.offline {
+  filter: grayscale(0.3);
+}
+
+.offline .btn:not(.retry-btn) {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.offline .nav-link {
+  opacity: 0.8;
+}
+
+.offline::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-warning-500) 0px,
+    var(--color-warning-500) 10px,
+    var(--color-warning-600) 10px,
+    var(--color-warning-600) 20px
+  );
+  z-index: 1001;
+  animation: offline-stripe 1s linear infinite;
+}
+
+@keyframes offline-stripe {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 20px 0px;
+  }
+}
+
+/* Error Notification Styles */
+.error-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  max-width: 400px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  animation: slideInRight 0.3s ease-out;
+  border-left: 4px solid;
+}
+
+.error-notification.error {
+  background: var(--color-error-50);
+  color: var(--color-error-800);
+  border-left-color: var(--color-error-500);
+  border: 1px solid var(--color-error-200);
+}
+
+.error-notification.warning {
+  background: var(--color-warning-50);
+  color: var(--color-warning-800);
+  border-left-color: var(--color-warning-500);
+  border: 1px solid var(--color-warning-200);
+}
+
+.error-notification.success {
+  background: var(--color-success-50);
+  color: var(--color-success-800);
+  border-left-color: var(--color-success-500);
+  border: 1px solid var(--color-success-200);
+}
+
+.error-notification.info {
+  background: var(--color-info-50);
+  color: var(--color-info-800);
+  border-left-color: var(--color-info-500);
+  border: 1px solid var(--color-info-200);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Critical Error Overlay */
+#critical-error-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  color: white;
+  font-family: var(--font-family-sans);
+  animation: fadeIn 0.3s ease-out;
+}
+
+#critical-error-overlay .error-content {
+  text-align: center;
+  padding: var(--space-10);
+  background: var(--color-secondary-800);
+  border-radius: var(--radius-xl);
+  max-width: 500px;
+  margin: var(--space-5);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+#critical-error-overlay .error-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-5);
+  animation: pulse 2s infinite;
+}
+
+#critical-error-overlay h2 {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: white;
+}
+
+#critical-error-overlay p {
+  margin: 0 0 var(--space-6) 0;
+  color: var(--color-secondary-300);
+  line-height: 1.6;
+}
+
+#critical-error-overlay .error-actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#critical-error-overlay button {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--text-base);
+  transition: all var(--transition-fast);
+  min-width: 120px;
+}
+
+#critical-error-overlay .primary-btn {
+  background: var(--color-primary-600);
+  color: white;
+  border: none;
+}
+
+#critical-error-overlay .primary-btn:hover {
+  background: var(--color-primary-700);
+  transform: translateY(-1px);
+}
+
+#critical-error-overlay .secondary-btn {
+  background: transparent;
+  color: var(--color-secondary-300);
+  border: 1px solid var(--color-secondary-600);
+}
+
+#critical-error-overlay .secondary-btn:hover {
+  background: var(--color-secondary-700);
+  color: white;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Fallback Font Styles */
+.fallback-fonts {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.fallback-fonts .font-mono,
+.fallback-fonts code,
+.fallback-fonts pre {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+/* Broken Link Styles */
+a.broken-link {
+  color: var(--color-error-600);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+a.broken-link::after {
+  content: ' ⚠️';
+  font-size: 0.8em;
+}
+
+/* Script Error Fallback Styles */
+.script-error-fallback {
+  padding: var(--space-4);
+  background: var(--color-warning-50);
+  border: 1px solid var(--color-warning-200);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4) 0;
+}
+
+.script-error-fallback .warning-icon {
+  color: var(--color-warning-600);
+  font-size: var(--text-lg);
+  margin-right: var(--space-2);
+}
+
+.script-error-fallback .message {
+  font-size: var(--text-sm);
+  color: var(--color-warning-800);
+  font-weight: 500;
+}
+
+/* Accessibility Error States */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#error-announcements {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Focus Error Recovery */
+.focus-error-recovery {
+  outline: 3px solid var(--color-error-500);
+  outline-offset: 2px;
+  animation: focusError 0.5s ease-in-out;
+}
+
+@keyframes focusError {
+  0%, 100% {
+    outline-color: var(--color-error-500);
+  }
+  50% {
+    outline-color: var(--color-error-300);
+  }
+}
+
+/* Memory Leak Warning */
+.memory-warning {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-warning-100);
+  color: var(--color-warning-800);
+  border: 1px solid var(--color-warning-300);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  z-index: 1000;
+  animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Performance Warning */
+.performance-warning {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-info-100);
+  color: var(--color-info-800);
+  border: 1px solid var(--color-info-300);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  z-index: 1000;
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Responsive Error Handling */
+@media (max-width: 768px) {
+  .error-notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  #critical-error-overlay .error-content {
+    margin: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  #critical-error-overlay .error-actions {
+    flex-direction: column;
+  }
+
+  #critical-error-overlay button {
+    width: 100%;
+  }
+
+  .offline-indicator {
+    font-size: var(--text-xs);
+    padding: var(--space-1);
+  }
+
+  .component-error-fallback {
+    padding: var(--space-4);
+    min-height: 150px;
+  }
+
+  .image-placeholder {
+    min-height: 150px;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .component-error {
+    border-width: 3px;
+  }
+
+  .error-notification {
+    border-width: 2px;
+  }
+
+  .image-placeholder {
+    border-width: 3px;
+  }
+
+  .retry-btn:focus,
+  #critical-error-overlay button:focus {
+    outline: 4px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .error-notification,
+  #critical-error-overlay,
+  .memory-warning,
+  .performance-warning {
+    animation: none;
+  }
+
+  .offline::before {
+    animation: none;
+  }
+
+  #critical-error-overlay .error-icon {
+    animation: none;
+  }
+
+  img[data-loading="true"] {
+    animation: none;
+    background: #f0f0f0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .error-notification,
+  #critical-error-overlay,
+  .offline-indicator,
+  .memory-warning,
+  .performance-warning {
+    display: none !important;
+  }
+
+  .component-error-fallback {
+    border: 2px solid #000;
+    background: #fff;
+  }
+
+  .image-placeholder {
+    border: 2px solid #000;
+    background: #fff;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .image-placeholder {
+    background: var(--color-secondary-800);
+    border-color: var(--color-secondary-600);
+    color: var(--color-secondary-400);
+  }
+
+  .component-error-fallback {
+    background: var(--color-error-900);
+    color: var(--color-error-200);
+  }
+
+  .script-error-fallback {
+    background: var(--color-warning-900);
+    color: var(--color-warning-200);
+    border-color: var(--color-warning-700);
+  }
+
+  img[data-loading="true"] {
+    background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  }
+}

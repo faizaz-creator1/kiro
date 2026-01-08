@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Protocol Content Tests - Simple</title>
+    <style>
+        /**
+         * Simple test page styles for Agent Protocol content validation
+         * Provides basic styling for test results display
+         */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+        .test-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .test-results {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>Agent Protocol Content Tests</h1>
+            <p>Unit tests for Agent-to-Agent Protocol section content validation</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test Target</h2>
+            <div class="status info">
+                <strong>Testing:</strong> Agent-to-Agent Protocol section in index.html
+            </div>
+            <iframe id="testFrame" src="index.html#agent-to-agent-protocol"></iframe>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Execution</h2>
+            <button onclick="runAgentProtocolTests()">Run Agent Protocol Tests</button>
+            <button onclick="clearTestResults()">Clear Results</button>
+            <div id="testStatus" class="status info" style="display: none;">
+                Tests are running...
+            </div>
+            <div id="testResults" class="test-results" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Summary</h2>
+            <div id="testSummary" style="display: none;">
+                <div id="summaryContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Simple test runner for Agent Protocol content validation
+         * 
+         * This script provides a basic interface for running and displaying
+         * the results of Agent Protocol content tests.
+         * 
+         * Key functionality:
+         * - Loads the main page in an iframe for testing
+         * - Executes validation tests on the Agent Protocol section
+         * - Displays test results in a readable format
+         * - Provides summary statistics
+         * 
+         * Dependencies: validate-agent-protocol.js, index.html
+         */
+
+        let testResults = [];
+        let originalConsoleLog = console.log;
+
+        /**
+         * Capture console output for display in the test results
+         */
+        function captureConsoleOutput() {
+            testResults = [];
+            console.log = function(...args) {
+                const message = args.join(' ');
+                testResults.push(message);
+                originalConsoleLog.apply(console, args);
+            };
+        }
+
+        /**
+         * Restore original console.log function
+         */
+        function restoreConsoleOutput() {
+            console.log = originalConsoleLog;
+        }
+
+        /**
+         * Display test results in the UI
+         */
+        function displayTestResults() {
+            const resultsDiv = document.getElementById('testResults');
+            const statusDiv = document.getElementById('testStatus');
+            const summaryDiv = document.getElementById('testSummary');
+            const summaryContent = document.getElementById('summaryContent');
+            
+            // Show results
+            resultsDiv.textContent = testResults.join('\n');
+            resultsDiv.style.display = 'block';
+            
+            // Hide status
+            statusDiv.style.display = 'none';
+            
+            // Calculate summary
+            const totalTests = testResults.filter(line => line.includes('PASS:') || line.includes('FAIL:')).length;
+            const passedTests = testResults.filter(line => line.includes('✓ PASS:')).length;
+            const failedTests = testResults.filter(line => line.includes('✗ FAIL:')).length;
+            const passRate = totalTests > 0 ? ((passedTests / totalTests) * 100).toFixed(1) : 0;
+            
+            // Display summary
+            summaryContent.innerHTML = `
+                <div class="status ${failedTests === 0 ? 'success' : 'error'}">
+                    <strong>Test Summary:</strong><br>
+                    Total Tests: ${totalTests}<br>
+                    Passed: ${passedTests}<br>
+                    Failed: ${failedTests}<br>
+                    Pass Rate: ${passRate}%
+                </div>
+            `;
+            summaryDiv.style.display = 'block';
+        }
+
+        /**
+         * Run Agent Protocol content tests
+         */
+        function runAgentProtocolTests() {
+            const statusDiv = document.getElementById('testStatus');
+            const resultsDiv = document.getElementById('testResults');
+            const summaryDiv = document.getElementById('testSummary');
+            
+            // Show status
+            statusDiv.style.display = 'block';
+            resultsDiv.style.display = 'none';
+            summaryDiv.style.display = 'none';
+            
+            // Capture console output
+            captureConsoleOutput();
+            
+            try {
+                // Get the iframe document
+                const frame = document.getElementById('testFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+                
+                if (!frameDoc) {
+                    throw new Error('Cannot access iframe document');
+                }
+                
+                // Create a script element to load our validation script
+                const script = frameDoc.createElement('script');
+                script.textContent = `
+                    // Inline version of the validation script
+                    const agentProtocolTestResults = { definition: [], architecture: [] };
+                    
+                    function addAgentProtocolTestResult(category, test, passed, message = '') {
+                        agentProtocolTestResults[category].push({ test, passed, message });
+                        const status = passed ? '✓ PASS' : '✗ FAIL';
+                        console.log('[' + category.toUpperCase() + '] ' + status + ': ' + test + (message ? ' - ' + message : ''));
+                    }
+                    
+                    function testAgentProtocolDefinition() {
+                        console.log('\\n=== Testing Agent Protocol Definition Content ===');
+                        
+                        const agentProtocolSection = document.getElementById('agent-to-agent-protocol');
+                        addAgentProtocolTestResult('definition', 'Agent Protocol section exists', !!agentProtocolSection);
+                        
+                        if (agentProtocolSection) {
+                            const sectionTitle = agentProtocolSection.querySelector('.section-title');
+                            addAgentProtocolTestResult('definition', 'Section title exists', !!sectionTitle);
+                            
+                            const definitionCard = agentProtocolSection.querySelector('.definition-card');
+                            addAgentProtocolTestResult('definition', 'Definition card exists', !!definitionCard);
+                            
+                            const characteristicsList = agentProtocolSection.querySelector('.characteristics-list');
+                            addAgentProtocolTestResult('definition', 'Communication mechanisms list exists', !!characteristicsList);
+                            
+                            if (characteristicsList) {
+                                const listItems = characteristicsList.querySelectorAll('.characteristic-item');
+                                addAgentProtocolTestResult('definition', 'Has multiple communication mechanisms', 
+                                    listItems.length >= 4, 'Found ' + listItems.length + ' mechanisms');
+                            }
+                        }
+                    }
+                    
+                    function testAgentProtocolArchitecture() {
+                        console.log('\\n=== Testing Agent Protocol Architecture Examples ===');
+                        
+                        const agentProtocolSection = document.getElementById('agent-to-agent-protocol');
+                        if (!agentProtocolSection) return;
+                        
+                        const architectureCard = agentProtocolSection.querySelector('.architecture-card');
+                        addAgentProtocolTestResult('architecture', 'Protocol architecture card exists', !!architectureCard);
+                        
+                        const collaborationSection = agentProtocolSection.querySelector('.collaboration-section');
+                        addAgentProtocolTestResult('architecture', 'Collaboration patterns section exists', !!collaborationSection);
+                        
+                        const patternCards = agentProtocolSection.querySelectorAll('.pattern-card');
+                        addAgentProtocolTestResult('architecture', 'Collaboration pattern cards exist', 
+                            patternCards.length >= 3, 'Found ' + patternCards.length + ' patterns');
+                        
+                        const standardsSection = agentProtocolSection.querySelector('.protocol-standards-section');
+                        addAgentProtocolTestResult('architecture', 'Protocol standards section exists', !!standardsSection);
+                        
+                        const examplesSection = agentProtocolSection.querySelector('.architecture-examples-section');
+                        addAgentProtocolTestResult('architecture', 'Architecture examples section exists', !!examplesSection);
+                        
+                        const benefitsSection = agentProtocolSection.querySelector('.collaboration-benefits-section');
+                        addAgentProtocolTestResult('architecture', 'Collaboration benefits section exists', !!benefitsSection);
+                    }
+                    
+                    function validateAgentProtocolContent() {
+                        console.log('Agent Protocol Content Unit Tests');
+                        console.log('=================================');
+                        console.log('Testing definition and explanation content');
+                        console.log('Testing architecture example rendering');
+                        console.log('Requirements: 4.1, 4.2, 4.3, 4.4, 4.5\\n');
+                        
+                        testAgentProtocolDefinition();
+                        testAgentProtocolArchitecture();
+                        
+                        console.log('\\n=== Test Completed ===');
+                    }
+                    
+                    // Run the tests
+                    validateAgentProtocolContent();
+                `;
+                
+                frameDoc.head.appendChild(script);
+                
+                // Wait a moment for tests to complete, then display results
+                setTimeout(() => {
+                    restoreConsoleOutput();
+                    displayTestResults();
+                }, 1000);
+                
+            } catch (error) {
+                restoreConsoleOutput();
+                testResults.push('Error running tests: ' + error.message);
+                displayTestResults();
+            }
+        }
+
+        /**
+         * Clear test results display
+         */
+        function clearTestResults() {
+            document.getElementById('testResults').style.display = 'none';
+            document.getElementById('testSummary').style.display = 'none';
+            document.getElementById('testStatus').style.display = 'none';
+            testResults = [];
+        }
+
+        // Auto-initialize when iframe loads
+        document.getElementById('testFrame').onload = function() {
+            setTimeout(() => {
+                console.log('Agent Protocol section loaded. Ready to run tests.');
+            }, 500);
+        };
+    </script>
+</body>
+</html>
